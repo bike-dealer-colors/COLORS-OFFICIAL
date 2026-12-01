@@ -712,10 +712,7 @@
 
         // GASから車両データ取得
         async function loadBikeSensorBikes() {
-            if (!BIKESENSOR_GAS_URL || BIKESENSOR_GAS_URL === 'https://script.google.com/macros/s/AKfycbzlTrsAZ87YPdW4bpYUZUW0kRY6iAuIErdaNI9DRaS8YtJ_6mq5U92o8W0Se6qY2DgN/exec') {
-                gridEl.innerHTML = '<div class="bike-loading-msg">※BIKESENSOR_GAS_URL を設定すると自動で在庫が表示されます</div>';
-                return;
-            }
+            
 
             try {
                 const res = await fetch(BIKESENSOR_GAS_URL);
