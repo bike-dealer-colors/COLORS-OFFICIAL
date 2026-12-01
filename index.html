@@ -8,57 +8,143 @@
     <style>
         /* 全体のベースセッティング */
         body { font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif; margin: 0; padding: 0; color: #333; line-height: 1.8; background-color: #f0f4f8; }
-        header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: #fff; padding: 50px 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
-        .header-logo-text { max-width: 280px; height: auto; margin-bottom: 10px; }
-        header p { margin: 10px 0 0; opacity: 0.8; font-size: 0.9rem; letter-spacing: 2px; font-weight: bold; }
+        header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: #fff; padding: 45px 20px 55px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        
+        /* 🏆 ヘッダーロゴ（白背景を活かしたエンブレムプレート仕様） */
+        .header-logo-box {
+            display: inline-block;
+            background: #ffffff;
+            padding: 14px 26px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(245, 158, 11, 0.65);
+            margin-bottom: 14px;
+            max-width: 92%;
+            box-sizing: border-box;
+        }
+        .header-logo-img {
+            display: block;
+            width: 100%;
+            max-width: 440px;
+            height: auto;
+            margin: 0 auto;
+        }
+        header p { margin: 6px 0 0; opacity: 0.9; font-size: 0.95rem; letter-spacing: 2px; font-weight: bold; }
         .container { width: 94%; max-width: 800px; margin: -20px auto 40px; padding: 40px 20px; background: #fff; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
 
-        /* 📢 店舗移転・緊急お知らせバナー */
-        .news-banner {
-            background: #fff5f5;
-            border: 2px solid #ef4444;
-            border-radius: 15px;
-            padding: 25px 20px;
+        /* 🎉 リニューアルオープン＆フェア祝賀バナー（B案：レッド × ゴールド） */
+        .renewal-banner {
+            background: linear-gradient(180deg, #fffbeb 0%, #fff1f2 100%);
+            border: 3px solid #d97706;
+            outline: 3px solid #dc2626;
+            outline-offset: -8px;
+            border-radius: 18px;
+            padding: 32px 22px 26px;
             margin-bottom: 35px;
-            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.15);
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.18);
+            text-align: center;
+            position: relative;
         }
-        .news-banner h3 {
-            margin: 0 0 12px;
-            color: #dc2626;
-            font-size: 1.25rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+        .renewal-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #b91c1c 0%, #dc2626 50%, #b91c1c 100%);
+            color: #fef08a;
+            border: 2px solid #f59e0b;
+            font-size: 0.9rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            padding: 6px 22px;
+            border-radius: 30px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 10px rgba(185, 28, 28, 0.3);
         }
-        .news-banner p {
-            margin: 0 0 15px;
+        .renewal-banner h3 {
+            margin: 0 0 14px;
+            color: #b91c1c;
+            font-size: 1.45rem;
+            line-height: 1.4;
+            font-weight: 900;
+            text-shadow: 0 1px 0 #fff;
+        }
+        .renewal-message {
+            margin: 0 0 22px;
             font-size: 0.95rem;
             color: #1f2937;
-            line-height: 1.7;
+            line-height: 1.8;
+            text-align: left;
         }
-        .news-info-list {
-            background: #fff;
-            border: 1px solid #fca5a5;
-            border-radius: 10px;
-            padding: 15px;
-            margin-bottom: 15px;
-            font-size: 0.9rem;
+
+        /* 🔥 リニューアルオープンフェア特設ボックス */
+        .fair-box {
+            background: linear-gradient(135deg, #991b1b 0%, #dc2626 50%, #b91c1c 100%);
+            border: 2px solid #fbbf24;
+            border-radius: 14px;
+            padding: 20px 16px;
+            margin-bottom: 18px;
+            color: #fff;
+            box-shadow: 0 6px 15px rgba(153, 27, 27, 0.25);
         }
-        .news-info-list div {
-            margin-bottom: 6px;
-        }
-        .news-info-list div:last-child {
-            margin-bottom: 0;
-        }
-        .news-notice {
-            background: #fef2f2;
-            border-left: 4px solid #ef4444;
-            padding: 12px 15px;
-            font-size: 0.85rem;
-            color: #991b1b;
-            border-radius: 0 8px 8px 0;
-            line-height: 1.6;
+        .fair-title {
+            font-size: 1.15rem;
             font-weight: bold;
+            color: #fde047;
+            margin: 0 0 10px;
+            letter-spacing: 1px;
+        }
+        .fair-text {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin: 0 0 16px;
+            color: #fff;
+        }
+        .fair-highlight {
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px dashed #fde047;
+            border-radius: 8px;
+            padding: 8px 12px;
+            display: inline-block;
+            margin-top: 6px;
+            font-weight: bold;
+            color: #fef08a;
+            font-size: 0.85rem;
+        }
+        .btn-fair-bikesensor {
+            display: inline-block;
+            background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+            color: #7f1d1d;
+            font-weight: 900;
+            font-size: 1rem;
+            padding: 14px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s, filter 0.2s;
+            width: 100%;
+            max-width: 380px;
+            box-sizing: border-box;
+        }
+        .btn-fair-bikesensor:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
+
+        /* 🤝 事前予約制のご案内ボックス */
+        .reserve-notice {
+            background: #fff;
+            border: 1px solid #f59e0b;
+            border-left: 5px solid #d97706;
+            padding: 14px 16px;
+            font-size: 0.88rem;
+            color: #374151;
+            border-radius: 0 10px 10px 0;
+            line-height: 1.7;
+            text-align: left;
+        }
+        .reserve-notice-title {
+            color: #b45309;
+            font-weight: bold;
+            font-size: 0.95rem;
+            display: block;
+            margin-bottom: 4px;
         }
 
         /* 信頼のトライアングル */
@@ -76,6 +162,131 @@
         .feature-icon { font-size: 2.2rem; margin-bottom: 8px; line-height: 1; }
         .feature-item h3 { margin: 0; font-size: 1rem; color: #1e40af; font-weight: bold; }
         .feature-item p { margin: 6px 0 0; font-size: 0.8rem; color: #475569; line-height: 1.4; }
+
+        /* 🏍 バイクセンサー自動連動ピックアップセクション（パターン2：2列グリッド＋自動入れ替え） */
+        .bikesensor-feed-section { margin: 50px 0; text-align: center; }
+        .bikesensor-feed-section h3 { margin-bottom: 6px; color: #1e293b; font-size: 1.35rem; }
+        .bikesensor-feed-sub { font-size: 0.82rem; color: #64748b; margin: 0 0 15px; }
+        .bikesensor-window {
+            width: 100%;
+            border: 2px solid #1e293b;
+            border-radius: 14px;
+            background: #f8fafc;
+            padding: 12px;
+            box-sizing: border-box;
+        }
+        .bike-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            transition: opacity 0.4s ease;
+        }
+        .bike-grid.fading {
+            opacity: 0.15;
+        }
+        .bike-card {
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            overflow: hidden;
+            text-decoration: none;
+            color: #1e293b;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        }
+        .bike-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.14);
+            border-color: #dc2626;
+        }
+        .bike-img-wrap {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .bike-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        .bike-info {
+            padding: 10px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+        }
+        .bike-title {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #0f172a;
+            line-height: 1.35;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .bike-price-badge {
+            display: inline-block;
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fca5a5;
+            font-weight: 900;
+            font-size: 0.85rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+            align-self: flex-start;
+        }
+        .bike-feed-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-shuffle-bikes {
+            background: #fff;
+            color: #1e293b;
+            border: 2px solid #1e293b;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .btn-shuffle-bikes:hover {
+            background: #1e293b;
+            color: #fff;
+        }
+        .btn-bikesensor-all {
+            display: inline-block;
+            background: #222;
+            color: #fff;
+            padding: 11px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.88rem;
+        }
+        .bike-loading-msg {
+            grid-column: 1 / -1;
+            padding: 40px 10px;
+            color: #64748b;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
 
         /* Instagramセクション */
         .insta-section { margin: 50px 0; text-align: center; }
@@ -166,27 +377,41 @@
 <body>
 
 <header>
-    <img src="logo-text.png" alt="COLORS 文字ロゴ" class="header-logo-text" onerror="this.style.display='none'">
+    <div class="header-logo-box">
+        <img src="colors.png" alt="COLORS ロゴマーク" class="header-logo-img">
+    </div>
     <p>Professional Mechanic & Vehicle Sales</p>
 </header>
 
 <div class="container">
 
-    <!-- 📢 店舗移転・緊急お知らせバナー -->
-    <div class="news-banner">
-        <h3>📢 店舗移転に伴う準備期間（10月1日〜）のお知らせ</h3>
-        <p>いつもCOLORSをご利用いただき誠にありがとうございます！<br>この度、COLORSはお客様サービス向上のため、<b>埼玉県深谷市へ移転</b>することになりました！</p>
-        
-        <div class="news-info-list">
-            <div>🗓 <b>移転準備期間：</b> 2026年10月1日(木) 〜</div>
-            <div>🎉 <b>リニューアルオープン予定：</b> 11月中旬〜下旬頃</div>
-            <div>📍 <b>新店舗住所：</b> 埼玉県深谷市新井834</div>
+    <!-- 🎉 リニューアルオープン＆セール祝賀バナー -->
+    <div class="renewal-banner">
+        <div class="renewal-badge">🎊 GRAND RENEWAL OPEN!! 🎊</div>
+        <h3>お待たせしました！COLORS、<br>深谷市新井にて堂々リニューアルオープン！</h3>
+        <p class="renewal-message">
+            いつもCOLORSをご利用いただき誠にありがとうございます！<br>
+            これまで支えてくださった皆様への感謝を込めて、新店舗にて<b>全力全開でお迎えいたします！</b><br>
+            20年磨いた確かな技術とさらにパワーアップしたガレージで、進化したCOLORSにぜひ遊びに来てください！
+        </p>
+
+        <!-- 🔥 リニューアルオープンフェア告知 -->
+        <div class="fair-box">
+            <div class="fair-title">🔥 リニューアルオープンフェア開催中！ 🔥</div>
+            <p class="fair-text">
+                リニューアルを記念して、バイクセンサーにて<b>オープン記念特別プライス車両</b>を公開中！<br>
+                <span class="fair-highlight">🗓 12月中旬頃まで開催予定（※台数限定・在庫状況により予告なく早期終了する場合がございます！）</span>
+            </p>
+            <a href="https://www.bds-bikesensor.net/bike?shopCode=53427" target="_blank" class="btn-fair-bikesensor">
+                🏍 バイクセンサーでフェア対象車を見る！
+            </a>
         </div>
 
-        <div class="news-notice">
-            ⚠️ <b>【既存のお客様へお願い】</b><br>
-            お引渡し済みのお客様で車両のトラブルや整備のご依頼は販売時にご案内した店舗LINEへ、<b>ご連絡をお願い致します。</b><br>
-            当店以外での購入車両の整備の依頼も承りますがLINEからご連絡をお願いします、<b>突然ご来店いただくと担当者が不在の場合もございます。</b>必ずご連絡がとれてからお越しいただけますようご協力をお願いいたします。
+        <!-- 🤝 事前予約制のご案内 -->
+        <div class="reserve-notice">
+            <span class="reserve-notice-title">🤝 ご来店・現車確認・整備のご相談は【事前予約制】となります</span>
+            COLORSでは、お一人おひとりのお客様としっかり時間をかけてお話しし、ご納得いただいた上で最高の相棒をお渡ししたいと考えております。そのため、<b>ご来店の際は事前に公式LINEよりご予約・ご連絡</b>をお願いいたします。<br>
+            ※お引渡し済みのお客様のトラブルや整備のご依頼、当店以外でご購入された車両の整備も大歓迎です！まずはお気軽にLINEよりご連絡ください。
         </div>
     </div>
 
@@ -222,6 +447,23 @@
                 <h3>車もバイクも</h3>
                 <p>ジャンルを問わず<br>最高の状態でお届け</p>
             </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- 🏍 バイクセンサー自動連動ピックアップセクション -->
+    <div class="bikesensor-feed-section">
+        <h3>🏍 厳選在庫 Pickup（自動更新）</h3>
+        <p class="bikesensor-feed-sub">画像をクリックすると詳細ページへ移動します（表示車両は自動で入れ替わります）</p>
+        <div class="bikesensor-window">
+            <div id="bikesensor_grid" class="bike-grid">
+                <div class="bike-loading-msg">🔄 最新の在庫車両を読み込み中...</div>
+            </div>
+        </div>
+        <div class="bike-feed-controls">
+            <button type="button" id="btn_shuffle_bikes" class="btn-shuffle-bikes">↻ 別の車両を見る</button>
+            <a href="https://www.bds-bikesensor.net/bike?shopCode=53427" target="_blank" class="btn-bikesensor-all">バイクセンサーで全在庫を見る</a>
         </div>
     </div>
 
@@ -336,9 +578,9 @@
 
     <div class="access-section">
         <h3>📍 Access & Contact</h3>
-        <p><strong>新店舗住所：</strong> 埼玉県深谷市新井８３４</p>
+        <p><strong>店舗住所：</strong> 埼玉県深谷市新井８３４</p>
         <a href="https://www.google.com/maps/search/?api=1&query=埼玉県深谷市新井834" target="_blank" style="color: #60a5fa; font-weight: bold; text-decoration: none;">＞ Googleマップでルート案内</a>
-        <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 10px;">※11月中旬から下旬のオープンまでは移転準備中のため、ご来店の際は事前に必ず公式LINEよりご連絡をお願いいたします。</p>
+        <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 10px;">※お客様お一人おひとりとじっくりお話しするお時間を確保するため、ご来店の際は事前に公式LINEよりご予約をお願いいたします。</p>
         <br>
         <p><strong>電話番号：</strong></p>
         <a href="tel:0485986722" class="tel-link">048-598-6722</a>
@@ -351,6 +593,9 @@
 </footer>
 
 <script>
+    // ==========================================
+    // 1. アクセスカウンター処理
+    // ==========================================
     async function updateCounter() {
         const GAS_URL = 'https://script.google.com/macros/s/AKfycbxVqzv4w5tr0R8QcrN9hET5UOj65-7j-6R40U1FiQWWxtjx-R9HfNxXjHvoLPg2cudT/exec'; 
         
@@ -387,6 +632,109 @@
         }
     }
     updateCounter();
+
+    // ==========================================
+    // 2. バイクセンサー在庫自動取得＆自動ローテーション表示
+    // ==========================================
+    (function() {
+        // ★ここに先ほど発行したBIKESENSOR用GASのウェブアプリURLを貼る！
+        const BIKESENSOR_GAS_URL = 'ここにバイクセンサーGASのURLを貼る';
+        const DISPLAY_COUNT = 4;      // 1度に表示する台数（2列×2段＝4台）
+        const ROTATE_INTERVAL = 5000; // 自動入れ替えの間隔（5000ミリ秒＝5秒）
+
+        const gridEl = document.getElementById('bikesensor_grid');
+        const shuffleBtn = document.getElementById('btn_shuffle_bikes');
+        let allBikes = [];
+        let currentIndex = 0;
+        let timerId = null;
+
+        // 配列をシャッフルする関数
+        function shuffleArray(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // 画面にカードを描画する関数
+        function renderBikes(animate) {
+            if (!allBikes || allBikes.length === 0) return;
+
+            const showCount = Math.min(DISPLAY_COUNT, allBikes.length);
+            const selected = [];
+            for (let i = 0; i < showCount; i++) {
+                selected.push(allBikes[(currentIndex + i) % allBikes.length]);
+            }
+            currentIndex = (currentIndex + showCount) % allBikes.length;
+
+            const updateDom = () => {
+                gridEl.innerHTML = selected.map(bike => `
+                    <a href="${bike.url}" target="_blank" class="bike-card">
+                        <div class="bike-img-wrap">
+                            <img src="${bike.image}" alt="${bike.title}" loading="lazy">
+                        </div>
+                        <div class="bike-info">
+                            <div class="bike-title">${bike.title}</div>
+                            <span class="bike-price-badge">${bike.price}</span>
+                        </div>
+                    </a>
+                `).join('');
+                if (animate) {
+                    requestAnimationFrame(() => gridEl.classList.remove('fading'));
+                }
+            };
+
+            if (animate) {
+                gridEl.classList.add('fading');
+                setTimeout(updateDom, 350);
+            } else {
+                updateDom();
+            }
+        }
+
+        // 自動ローテーション開始
+        function startRotation() {
+            if (timerId) clearInterval(timerId);
+            if (allBikes.length > DISPLAY_COUNT) {
+                timerId = setInterval(() => renderBikes(true), ROTATE_INTERVAL);
+            }
+        }
+
+        // 手動入れ替えボタン
+        if (shuffleBtn) {
+            shuffleBtn.addEventListener('click', () => {
+                renderBikes(true);
+                startRotation();
+            });
+        }
+
+        // GASから車両データ取得
+        async function loadBikeSensorBikes() {
+            if (!BIKESENSOR_GAS_URL || BIKESENSOR_GAS_URL === 'https://script.google.com/macros/s/AKfycbzlTrsAZ87YPdW4bpYUZUW0kRY6iAuIErdaNI9DRaS8YtJ_6mq5U92o8W0Se6qY2DgN/exec') {
+                gridEl.innerHTML = '<div class="bike-loading-msg">※BIKESENSOR_GAS_URL を設定すると自動で在庫が表示されます</div>';
+                return;
+            }
+
+            try {
+                const res = await fetch(BIKESENSOR_GAS_URL);
+                const data = await res.json();
+                if (data && Array.isArray(data.bikes) && data.bikes.length > 0) {
+                    allBikes = shuffleArray(data.bikes);
+                    renderBikes(false);
+                    startRotation();
+                } else {
+                    gridEl.innerHTML = '<div class="bike-loading-msg">現在公開中の車両情報は下のボタンからご覧いただけます</div>';
+                }
+            } catch (err) {
+                console.error('BikeSensor Fetch Error:', err);
+                gridEl.innerHTML = '<div class="bike-loading-msg">最新の在庫一覧は下のボタンからご確認ください</div>';
+            }
+        }
+
+        loadBikeSensorBikes();
+    })();
 </script>
 </body>
 </html>
