@@ -299,7 +299,7 @@
         .btn { padding: 18px 15px; text-decoration: none; color: #fff; border-radius: 10px; font-weight: bold; flex: 1 1 calc(50% - 12px); min-width: 140px; transition: 0.3s; font-size: 0.95rem; text-align: center; box-shadow: 0 5px 10px rgba(0,0,0,0.1); box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
         .btn-bikesensor { background-color: #222; }
         .btn-yahoo { background-color: #ffcc00; color: #000; }
-        .btn-youtube { background-color: #ff0000; flex: 1 1 100%; font-size: 1.1rem; padding: 20px; } /* YouTubeは横幅いっぱい */
+        .btn-youtube { background-color: #ff0000; flex: 1 1 100%; font-size: 1.1rem; padding: 20px; }
 
         /* 工賃表セクション */
         .price-section { margin: 60px 0; }
@@ -371,7 +371,240 @@
 
         .access-section { background: #1e293b; color: #fff; padding: 35px; border-radius: 15px; margin-top: 20px; text-align: left; }
         .tel-link { color: #fff; text-decoration: none; font-size: 1.6rem; font-weight: bold; display: block; margin: 10px 0; }
-        footer { font-size: 0.8rem; color: #94a3b8; padding: 40px; text-align: center; }
+        footer { font-size: 0.8rem; color: #94a3b8; padding: 40px 40px 115px; text-align: center; }
+
+        /* 🔧 右下追従フローチャート・チャットボット（スパナ＆モンキーボタン） */
+        .chat-launcher {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 9999;
+            background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+            color: #fff;
+            border: 3px solid #f59e0b;
+            border-radius: 18px;
+            padding: 9px 13px 8px;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.45);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+        }
+        .chat-launcher:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.55);
+        }
+        .chat-launcher-icons {
+            width: 44px;
+            height: 34px;
+            margin-bottom: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .chat-launcher-text {
+            font-size: 0.76rem;
+            font-weight: 900;
+            color: #fde047;
+            letter-spacing: 0.3px;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        /* チャットウィンドウ本体（見やすさ重視・1画面スクロール統合版） */
+        .chat-widget {
+            position: fixed;
+            right: 16px;
+            bottom: 100px;
+            width: 92vw;
+            max-width: 390px;
+            max-height: 78vh;
+            background: #fff;
+            border: 2px solid #1e293b;
+            border-radius: 18px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.38);
+            z-index: 10000;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .chat-widget.open {
+            display: flex;
+            animation: chatPopIn 0.22s ease-out;
+        }
+        @keyframes chatPopIn {
+            from { opacity: 0; transform: translateY(12px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .chat-header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #fff;
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #f59e0b;
+            flex-shrink: 0;
+        }
+        .chat-header-title {
+            font-size: 0.92rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .chat-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .chat-reset-top {
+            background: rgba(245, 158, 11, 0.2);
+            border: 1px solid #f59e0b;
+            color: #fde047;
+            border-radius: 12px;
+            padding: 3px 9px;
+            font-size: 0.72rem;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .chat-reset-top:hover {
+            background: rgba(245, 158, 11, 0.35);
+        }
+        .chat-close-btn {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .chat-close-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .chat-body {
+            padding: 14px;
+            overflow-y: auto;
+            background: #f1f5f9;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .chat-msg {
+            max-width: 90%;
+            padding: 11px 14px;
+            border-radius: 14px;
+            font-size: 0.86rem;
+            line-height: 1.6;
+            word-break: break-word;
+            white-space: pre-line;
+        }
+        .chat-msg.bot {
+            background: #fff;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+            border-bottom-left-radius: 4px;
+            align-self: flex-start;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+        }
+        .chat-msg.bot.danger {
+            background: #fef2f2;
+            border: 2px solid #dc2626;
+            color: #7f1d1d;
+        }
+        .chat-msg.user {
+            background: #1e293b;
+            color: #fff;
+            border-bottom-right-radius: 4px;
+            align-self: flex-end;
+            font-weight: bold;
+        }
+        /* 会話のすぐ下に自然に並ぶ選択肢グループ（二重スクロールなし！） */
+        .chat-inline-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 4px;
+            padding-bottom: 6px;
+            width: 100%;
+        }
+        .chat-opt-btn {
+            background: #ffffff;
+            color: #0f172a;
+            border: 2px solid #3b82f6;
+            border-radius: 14px;
+            padding: 10px 8px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.15s, transform 0.1s;
+            font-family: inherit;
+            flex: 1 1 calc(50% - 8px);
+            min-width: 140px;
+            box-sizing: border-box;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(59, 130, 246, 0.12);
+            line-height: 1.35;
+        }
+        .chat-opt-btn:hover {
+            background: #eff6ff;
+            border-color: #1d4ed8;
+            transform: translateY(-1px);
+        }
+        .chat-opt-btn.full-width {
+            flex: 1 1 100%;
+            text-align: left;
+            padding: 11px 14px;
+            font-size: 0.83rem;
+        }
+        .chat-nav-row {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+            margin-top: 4px;
+        }
+        .chat-nav-btn {
+            background: #e2e8f0;
+            border: 1px solid #94a3b8;
+            color: #334155;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: bold;
+            padding: 8px 10px;
+            cursor: pointer;
+            flex: 1;
+            font-family: inherit;
+            text-align: center;
+        }
+        .chat-nav-btn:hover {
+            background: #cbd5e1;
+        }
+        .chat-line-cta {
+            display: block;
+            width: 100%;
+            background: #06C755;
+            color: #fff;
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            padding: 13px 12px;
+            border-radius: 12px;
+            box-sizing: border-box;
+            box-shadow: 0 4px 10px rgba(6, 199, 85, 0.3);
+        }
+        .chat-line-cta:hover {
+            background: #05b34c;
+        }
     </style>
 </head>
 <body>
@@ -549,12 +782,10 @@
         <h3>💰 査定依頼・各種お問い合わせ</h3>
         <p>お見積もり・買取査定・整備のご相談・ご来店予約は、<br>COLORS公式LINEより24時間受け付けております！</p>
         
-        <!-- スマホでタップするとLINEアプリが直で起動 -->
         <a href="https://line.me/ti/p/MZwRFmktQC" target="_blank" class="btn-line-large">
             💬 COLORS 公式LINEでお問い合わせ
         </a>
 
-        <!-- PC閲覧用・直書きURL案内 -->
         <div class="line-url-box">
             🔗 LINE URL: <a href="https://line.me/ti/p/MZwRFmktQC" target="_blank" style="color: #0284c7; text-decoration: underline;">https://line.me/ti/p/MZwRFmktQC</a><br>
             <span style="font-size:0.75rem; color:#64748b; font-weight:normal;">※PCでご覧の方は、上記リンクをクリックして表示されるQRコードをスマホで読み取ってください。</span>
@@ -591,6 +822,38 @@
     <p>COLORS - 埼玉県深谷市</p>
     © 2026 COLORS. All Rights Reserved.
 </footer>
+
+<!-- 🔧 右下追従：スパナ＆モンキー「お困りの方はここ」ボタン -->
+<button type="button" id="chat_launcher" class="chat-launcher" aria-label="お困りの方はここ">
+    <div class="chat-launcher-icons">
+        <svg viewBox="0 0 64 48" width="44" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g transform="rotate(-38 32 24)">
+                <rect x="8" y="21" width="34" height="6" rx="3" fill="#fbbf24" stroke="#78350f" stroke-width="1.5"/>
+                <path d="M40 16 C47 15, 53 18, 54 22 L46 22 L46 26 L54 26 C53 30, 47 33, 40 32 C38 29, 38 19, 40 16 Z" fill="#fbbf24" stroke="#78350f" stroke-width="1.5"/>
+                <rect x="42" y="20" width="3" height="8" rx="1" fill="#78350f"/>
+                <circle cx="12" cy="24" r="1.5" fill="#78350f"/>
+            </g>
+            <g transform="rotate(38 32 24)">
+                <rect x="14" y="21.5" width="36" height="5" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+                <path d="M16 17 C11 16, 6 19, 6 22 L12 22 L12 26 L6 26 C6 29, 11 32, 16 31 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+                <path d="M48 17 C53 16, 58 19, 58 22 L52 22 L52 26 L58 26 C58 29, 53 32, 48 31 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+            </g>
+        </svg>
+    </div>
+    <span class="chat-launcher-text">お困りの方はここ</span>
+</button>
+
+<!-- 💬 トラブル診断・ご相談チャットウィンドウ -->
+<div id="chat_widget" class="chat-widget" role="dialog" aria-label="COLORS トラブル診断・ご相談">
+    <div class="chat-header">
+        <div class="chat-header-title">🔧 COLORS 夜間・休日サポート</div>
+        <div class="chat-header-actions">
+            <button type="button" id="chat_reset_top" class="chat-reset-top" title="最初の画面に戻す">最初から</button>
+            <button type="button" id="chat_close_btn" class="chat-close-btn" aria-label="閉じる">×</button>
+        </div>
+    </div>
+    <div id="chat_body" class="chat-body"></div>
+</div>
 
 <script>
     // ==========================================
@@ -637,10 +900,9 @@
     // 2. バイクセンサー在庫自動取得＆自動ローテーション表示
     // ==========================================
     (function() {
-        // ★ここに先ほど発行したBIKESENSOR用GASのウェブアプリURLを貼る！
         const BIKESENSOR_GAS_URL = 'https://script.google.com/macros/s/AKfycbzlTrsAZ87YPdW4bpYUZUW0kRY6iAuIErdaNI9DRaS8YtJ_6mq5U92o8W0Se6qY2DgN/exec';
-        const DISPLAY_COUNT = 4;      // 1度に表示する台数（2列×2段＝4台）
-        const ROTATE_INTERVAL = 5000; // 自動入れ替えの間隔（5000ミリ秒＝5秒）
+        const DISPLAY_COUNT = 4;
+        const ROTATE_INTERVAL = 5000;
 
         const gridEl = document.getElementById('bikesensor_grid');
         const shuffleBtn = document.getElementById('btn_shuffle_bikes');
@@ -648,7 +910,6 @@
         let currentIndex = 0;
         let timerId = null;
 
-        // 配列をシャッフルする関数
         function shuffleArray(arr) {
             const copy = arr.slice();
             for (let i = copy.length - 1; i > 0; i--) {
@@ -658,7 +919,6 @@
             return copy;
         }
 
-        // 画面にカードを描画する関数
         function renderBikes(animate) {
             if (!allBikes || allBikes.length === 0) return;
 
@@ -694,7 +954,6 @@
             }
         }
 
-        // 自動ローテーション開始
         function startRotation() {
             if (timerId) clearInterval(timerId);
             if (allBikes.length > DISPLAY_COUNT) {
@@ -702,7 +961,6 @@
             }
         }
 
-        // 手動入れ替えボタン
         if (shuffleBtn) {
             shuffleBtn.addEventListener('click', () => {
                 renderBikes(true);
@@ -710,10 +968,7 @@
             });
         }
 
-        // GASから車両データ取得
         async function loadBikeSensorBikes() {
-            
-
             try {
                 const res = await fetch(BIKESENSOR_GAS_URL);
                 const data = await res.json();
@@ -731,6 +986,318 @@
         }
 
         loadBikeSensorBikes();
+    })();
+
+    // ==========================================
+    // 3. フローチャート式 トラブル＆相談チャットボット（スッキリ表示版）
+    // ==========================================
+    (function() {
+        const LINE_URL = 'https://line.me/ti/p/MZwRFmktQC';
+
+        // ★フローチャート設定辞書（質問文・選択肢・LINE誘導をここで自由に追加・変更できます）
+        const CHAT_FLOW = {
+            root: {
+                message: 'お疲れ様です！COLORS 営業時間外サポートです。\n今の状況に一番近いものを選んでください👇',
+                options: [
+                    { label: '🔑 エンジン不始動', next: 'engine_start' },
+                    { label: '💧 何か漏れている', next: 'leak_start' },
+                    { label: '⚠️ 走行中の問題', next: 'riding_start' },
+                    { label: '🛑 操作の違和感', next: 'control_start' },
+                    { label: '🔧 修理を申し込む', next: 'repair_req' },
+                    { label: '💰 バイクを売りたい', next: 'sell_req' }
+                ]
+            },
+
+            // ① エンジンかからない
+            engine_start: {
+                message: 'セルボタンを押したとき、どんな反応がありますか？',
+                options: [
+                    { label: 'セルは元気に回る（キュルキュル言う）', next: 'engine_cranks', full: true },
+                    { label: 'カチカチ音だけ・または無反応', next: 'engine_battery', full: true },
+                    { label: 'キックが降りない・重すぎる', next: 'engine_seized', full: true }
+                ]
+            },
+            engine_cranks: {
+                message: 'まずは基本の3点を確認してみてください！\n① キルスイッチ（赤いスイッチ）がOFFになっていませんか？\n② ギアがN（ニュートラル）に入っていますか？（サイドスタンドが出ていると止まる車種もあります）\n③ 燃料コック・ガソリン残量は大丈夫ですか？',
+                options: [
+                    { label: '直ってエンジンかかった！', next: 'engine_fixed' },
+                    { label: '確認したけどかからない', next: 'engine_no_start' }
+                ]
+            },
+            engine_fixed: {
+                message: 'よかったです！🙌\n念のため、次回のオイル交換や点検の際に一度拝見させていただければ安心です。お気をつけてお帰りください！',
+                options: []
+            },
+            engine_no_start: {
+                message: '点火系（プラグ）や燃料系（キャブ・ポンプ）のトラブルが考えられます。\n\n【判定：自走不可】\n無理にセルを回し続けるとバッテリーまで上がってしまうため、任意保険のロードサービス等をご利用のうえ、公式LINEより「車種・症状」をお送りください！',
+                danger: true,
+                showLine: true,
+                lineLabel: '💬 公式LINEで症状・入庫相談を送る',
+                options: []
+            },
+            engine_battery: {
+                message: 'バッテリー上がり、またはスターターリレー周りの接触不良の可能性が高いです。\n押しがけやジャンプスタートで一時的にかかっても、走行中にまた止まる恐れがあります。\n\n【判定：無理な自走はNG】\nロードサービスをご利用いただくか、バッテリー交換のご予約を公式LINEよりお送りください！',
+                danger: true,
+                showLine: true,
+                lineLabel: '💬 公式LINEで修理・交換を相談する',
+                options: []
+            },
+            engine_seized: {
+                message: '【超危険：絶対に始動・自走NG！】\nエンジン内部の焼き付きやロックの可能性があります。無理にセルを回したり押しがけすると被害が拡大します。\nそのままロードサービスで搬入の手配をしていただき、公式LINEよりお知らせください！',
+                danger: true,
+                showLine: true,
+                lineLabel: '💬 公式LINEでレッカー搬入の連絡をする',
+                options: []
+            },
+
+            // ② 何か漏れている
+            leak_start: {
+                message: '漏れている液体は、どんな色やニオイがしますか？',
+                options: [
+                    { label: 'ガソリン臭い（サラサラ・揮発する）', next: 'leak_fuel', full: true },
+                    { label: '黒・茶色のオイル（ヌルヌルする）', next: 'leak_oil', full: true },
+                    { label: '緑・赤・青などの水（甘いニオイ）', next: 'leak_coolant', full: true },
+                    { label: '透明な水（無臭・雨や洗車の後）', next: 'leak_water', full: true }
+                ]
+            },
+            leak_fuel: {
+                message: '【超危険：絶対にエンジン始動・自走NG！】\n引火・車両火災の危険があります！火気を近づけず、可能であれば燃料コックをOFFにしてください。\n絶対にエンジンをかけず、ロードサービスを呼んでください！',
+                danger: true,
+                showLine: true,
+                lineLabel: '💬 公式LINEで状況を連絡する',
+                options: []
+            },
+            leak_oil: {
+                message: '【判定：自走NG（厳禁）】\n走行中にオイルが切れるとエンジンが焼き付くほか、後輪タイヤにオイルが付着してスリップ転倒する恐れがあり大変危険です。\n自走は控え、ロードサービスの手配と公式LINEへのご連絡をお願いいたします！',
+                danger: true,
+                showLine: true,
+                lineLabel: '💬 公式LINEでオイル漏れを相談する',
+                options: []
+            },
+            leak_coolant: {
+                message: '【判定：原則自走NG】\n冷却水が抜けたまま走るとオーバーヒートしてエンジンに深刻なダメージを与えます。\n水温計の警告灯が点いている場合は即停止し、ロードサービスをご利用のうえ公式LINEへご連絡ください！',
+                danger: true,
+                showLine: true,
+                lineLabel: '💬 公式LINEで冷却水漏れを相談する',
+                options: []
+            },
+            leak_water: {
+                message: '車の場合はエアコンのドレン水、バイクの場合は洗車や雨水がフレーム・マフラーの水抜き穴から出ているだけの正常な現象であることが多いです。\n色もニオイもなければ様子見で問題ありませんが、気になる場合はLINEで写真をお送りください！',
+                showLine: true,
+                lineLabel: '💬 念のため公式LINEで写真を送る',
+                options: []
+            },
+
+            // ③ 走行中の問題
+            riding_start: {
+                message: 'どのような症状が出ていますか？',
+                options: [
+                    { label: '赤い警告灯・白煙・異臭がする', next: 'riding_danger', full: true },
+                    { label: 'エンジンが吹けない・息継ぎする', next: 'riding_hesitate', full: true },
+                    { label: '普段と違う異音（ガラガラ等）がする', next: 'riding_noise', full: true }
+                ]
+            },
+            riding_danger: {
+                message: '【危険：直ちに安全な場所へ停車してください！】\n油圧低下・オーバーヒート・電気系ショートなどの重大トラブルのサインです。走り続けるとエンジンブローや火災につながります。\nエンジンを切り、ロードサービスをご手配ください！',
+                danger: true,
+                showLine: true,
+                lineLabel: '💬 公式LINEで状況を報告する',
+                options: []
+            },
+            riding_hesitate: {
+                message: '燃料供給や点火系、吸気系の不調が考えられます。\n\n【判定：無理な走行はNG】\n交差点や幹線道路で突然エンストすると追突などの危険があります。安全な場所へ移動したら無理に走らず、公式LINEより症状をお知らせください！',
+                danger: true,
+                showLine: true,
+                lineLabel: '💬 公式LINEで点検を相談する',
+                options: []
+            },
+            riding_noise: {
+                message: '金属音（ガラガラ・カンカン）や連続する異音が出ている場合は、駆動系やエンジン内部の部品破損の恐れがあります。\n\n【判定：高回転を避け、早めに点検を】\n音が大きくなる場合は即停車してロードサービスを呼んでください。点検予約は公式LINEより受け付けております！',
+                showLine: true,
+                lineLabel: '💬 公式LINEで異音の点検を予約する',
+                options: []
+            },
+
+            // ④ 操作の違和感
+            control_start: {
+                message: 'どのあたりの操作に違和感がありますか？',
+                options: [
+                    { label: 'ブレーキが効かない・スカスカ・引きずる', next: 'control_brake', full: true },
+                    { label: 'タイヤがペチャンコ・ハンドルが取られる', next: 'control_tire', full: true },
+                    { label: 'クラッチが切れない・ギアが入らない', next: 'control_clutch', full: true }
+                ]
+            },
+            control_brake: {
+                message: '【超危険：絶対に自走NG！】\nブレーキの不具合は命に関わります。フルード漏れやパッド摩耗、キャリパー固着の可能性がありますので、絶対に走らずロードサービスをご利用ください！',
+                danger: true,
+                showLine: true,
+                lineLabel: '💬 公式LINEでブレーキ修理を相談する',
+                options: []
+            },
+            control_tire: {
+                message: '【判定：自走NG】\nパンクしたまま走るとホイールが歪んだり、タイヤがバーストして転倒する危険があります。\n無理に走らずロードサービスをご手配ください。タイヤサイズを公式LINEで教えていただければ部品手配もスムーズです！',
+                danger: true,
+                showLine: true,
+                lineLabel: '💬 公式LINEでタイヤ交換を相談する',
+                options: []
+            },
+            control_clutch: {
+                message: 'ワイヤーの伸び・切れ、またはクラッチ板やシフトリンクの不具合が考えられます。\n\n【判定：無理な自走はNG】\n発進・停止ができなくなると大変危険ですので、ロードサービスをご利用のうえ公式LINEよりご相談ください！',
+                danger: true,
+                showLine: true,
+                lineLabel: '💬 公式LINEで修理を申し込む',
+                options: []
+            },
+
+            // ⑤ 修理を申し込みたい
+            repair_req: {
+                message: '修理・点検・オイル交換のご依頼ありがとうございます！\nCOLORSでは、お一人おひとりのお車・バイクとじっくり向き合うため【事前予約制】とさせていただいております。\n\n公式LINEより以下をお送りいただければ、折り返しお見積もりやご入庫日程をご案内いたします！\n・お名前\n・車種名（排気量）\n・ご希望の作業内容や症状\n※他店購入車も大歓迎です！',
+                showLine: true,
+                lineLabel: '💬 公式LINEで修理・点検を予約する',
+                options: []
+            },
+
+            // ⑥ バイクを売りたい
+            sell_req: {
+                message: '愛車のご売却・買取査定のご相談ありがとうございます！\n経験豊富な査定士が、カスタム車や不動車・旧車もしっかり価値を見極めて高価買取いたします。\n\n公式LINEより以下と【車両のお写真（全体・メーター周り）】をお送りいただければ、スムーズに査定のご案内が可能です！\n・車種名・年式（わかれば）\n・おおよその走行距離\n・エンジン始動の可否やアピールポイント',
+                showLine: true,
+                lineLabel: '💬 公式LINEで買取査定を申し込む',
+                options: []
+            }
+        };
+
+        const launcher = document.getElementById('chat_launcher');
+        const widget = document.getElementById('chat_widget');
+        const closeBtn = document.getElementById('chat_close_btn');
+        const resetTopBtn = document.getElementById('chat_reset_top');
+        const bodyEl = document.getElementById('chat_body');
+
+        let initialized = false;
+        let historyStack = [];
+
+        function scrollToBottom() {
+            requestAnimationFrame(() => {
+                bodyEl.scrollTop = bodyEl.scrollHeight;
+            });
+        }
+
+        function appendBotMessage(text, isDanger) {
+            const div = document.createElement('div');
+            div.className = 'chat-msg bot' + (isDanger ? ' danger' : '');
+            div.textContent = text;
+            bodyEl.appendChild(div);
+        }
+
+        function appendUserMessage(text) {
+            const div = document.createElement('div');
+            div.className = 'chat-msg user';
+            div.textContent = text;
+            bodyEl.appendChild(div);
+        }
+
+        function resetToRoot() {
+            historyStack = [];
+            bodyEl.innerHTML = '';
+            showStep('root', false);
+        }
+
+        function showStep(stepKey, pushHistory = true) {
+            const step = CHAT_FLOW[stepKey];
+            if (!step) return;
+
+            if (pushHistory) {
+                historyStack.push(stepKey);
+            } else if (stepKey === 'root') {
+                historyStack = ['root'];
+            }
+
+            // 古い選択肢ボックスを削除して、最新の会話のすぐ下にだけ選択肢を出す
+            const oldOptions = bodyEl.querySelector('.chat-inline-options');
+            if (oldOptions) oldOptions.remove();
+
+            appendBotMessage(step.message, !!step.danger);
+
+            const optWrap = document.createElement('div');
+            optWrap.className = 'chat-inline-options';
+
+            if (step.showLine) {
+                const lineLink = document.createElement('a');
+                lineLink.href = LINE_URL;
+                lineLink.target = '_blank';
+                lineLink.className = 'chat-line-cta';
+                lineLink.textContent = step.lineLabel || '💬 COLORS 公式LINEを開く';
+                optWrap.appendChild(lineLink);
+            }
+
+            if (step.options && step.options.length > 0) {
+                step.options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'chat-opt-btn' + (opt.full ? ' full-width' : '');
+                    btn.textContent = opt.label;
+                    btn.addEventListener('click', () => {
+                        appendUserMessage(opt.label);
+                        setTimeout(() => showStep(opt.next, true), 160);
+                    });
+                    optWrap.appendChild(btn);
+                });
+            }
+
+            if (stepKey !== 'root') {
+                const navRow = document.createElement('div');
+                navRow.className = 'chat-nav-row';
+
+                if (historyStack.length > 1) {
+                    const backBtn = document.createElement('button');
+                    backBtn.type = 'button';
+                    backBtn.className = 'chat-nav-btn';
+                    backBtn.textContent = '← 1つ前に戻る';
+                    backBtn.addEventListener('click', () => {
+                        historyStack.pop();
+                        const prevKey = historyStack[historyStack.length - 1] || 'root';
+                        if (prevKey === 'root') {
+                            resetToRoot();
+                        } else {
+                            appendUserMessage('1つ前に戻る');
+                            setTimeout(() => showStep(prevKey, false), 140);
+                        }
+                    });
+                    navRow.appendChild(backBtn);
+                }
+
+                const resetBtn = document.createElement('button');
+                resetBtn.type = 'button';
+                resetBtn.className = 'chat-nav-btn';
+                resetBtn.textContent = '↺ 最初の質問に戻る';
+                resetBtn.addEventListener('click', () => {
+                    resetToRoot();
+                });
+                navRow.appendChild(resetBtn);
+
+                optWrap.appendChild(navRow);
+            }
+
+            bodyEl.appendChild(optWrap);
+            scrollToBottom();
+        }
+
+        launcher.addEventListener('click', () => {
+            widget.classList.toggle('open');
+            if (!initialized) {
+                initialized = true;
+                resetToRoot();
+            } else {
+                scrollToBottom();
+            }
+        });
+
+        resetTopBtn.addEventListener('click', () => {
+            resetToRoot();
+        });
+
+        closeBtn.addEventListener('click', () => {
+            widget.classList.remove('open');
+        });
     })();
 </script>
 </body>
