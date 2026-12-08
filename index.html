@@ -179,7 +179,6 @@
         .showcase-section-header h3 { margin: 0 0 4px; color: #0f172a; font-size: 1.28rem; }
         .showcase-section-sub { margin: 0; font-size: 0.78rem; color: #64748b; }
 
-        /* スマホでも横2列を維持し、1画面に4段×2列＝8枚が綺麗に収まる設計 */
         .dual-showcase-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -266,7 +265,6 @@
             box-shadow: 0 5px 12px rgba(0,0,0,0.12);
         }
 
-        /* スマホ1画面に4枚収まる絶妙な画像比率 */
         .showcase-img-wrap {
             width: 100%;
             aspect-ratio: 16 / 10;
@@ -304,7 +302,7 @@
             font-weight: bold;
             color: #0f172a;
             line-height: 1.28;
-            height: 2.56em; /* 2行分の高さを固定して列のズレを防止 */
+            height: 2.56em;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -470,6 +468,23 @@
         .access-section { background: #1e293b; color: #fff; padding: 35px; border-radius: 15px; margin-top: 20px; text-align: left; }
         .tel-link { color: #fff; text-decoration: none; font-size: 1.6rem; font-weight: bold; display: block; margin: 10px 0; }
         footer { font-size: 0.8rem; color: #94a3b8; padding: 40px 40px 115px; text-align: center; }
+
+        /* 🤫 こっそり製作者クレジット（R-SYSTEMs） */
+        .rsystems-credit-wrap {
+            margin-top: 10px;
+        }
+        .rsystems-credit {
+            display: inline-block;
+            font-size: 0.68rem;
+            color: #cbd5e1;
+            text-decoration: none;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .rsystems-credit:hover {
+            color: #94a3b8;
+        }
 
         /* 🔧 右下追従フローチャート・チャットボット（スパナ＆モンキーボタン） */
         .chat-launcher {
@@ -974,6 +989,9 @@
 <footer>
     <p>COLORS - 埼玉県深谷市</p>
     © 2026 COLORS. All Rights Reserved.
+    <div class="rsystems-credit-wrap">
+        <a id="rsystems_credit_link" href="#" class="rsystems-credit">System &amp; Web Design by R-SYSTEMs</a>
+    </div>
 </footer>
 
 <!-- 🔧 右下追従：スパナ＆モンキー「お困りの方はここ」ボタン -->
@@ -1009,6 +1027,27 @@
 </div>
 
 <script>
+    // ==========================================
+    // 0. R-SYSTEMs クレジットリンク設定
+    // ★将来R-SYSTEMsのホームページができたら、下の '' の中にURLを入れてください！
+    //   （空欄のままなら押しても何も起きない空ボタンになります）
+    // ==========================================
+    (function() {
+        const RSYSTEMS_SITE_URL = '';
+        const creditEl = document.getElementById('rsystems_credit_link');
+        if (!creditEl) return;
+
+        if (RSYSTEMS_SITE_URL && RSYSTEMS_SITE_URL.trim() !== '') {
+            creditEl.href = RSYSTEMS_SITE_URL.trim();
+            creditEl.target = '_blank';
+            creditEl.rel = 'noopener noreferrer';
+        } else {
+            creditEl.addEventListener('click', function(e) {
+                e.preventDefault();
+            });
+        }
+    })();
+
     // ==========================================
     // 1. アクセスカウンター処理
     // ==========================================
@@ -1073,9 +1112,6 @@
                 .replace(/"/g, '&quot;');
         }
 
-        /**
-         * 1列分の縦4枚自動ローテーションコントローラーを生成
-         */
         function createColumnRotator(config) {
             const stackEl = document.getElementById(config.stackId);
             const nextBtn = document.getElementById(config.nextBtnId);
@@ -1162,7 +1198,6 @@
             };
         }
 
-        // 各列のコントローラーを初期化（左右の切替タイミングを少しずらして自然な動きに）
         const yahooVehiclesRotator = createColumnRotator({
             stackId: 'yahoo_vehicles_stack',
             nextBtnId: 'btn_next_yahoo_vehicles',
@@ -1195,7 +1230,6 @@
             initialDelayMs: 4200
         });
 
-        // バイクセンサーデータ取得
         async function loadBikeSensor() {
             try {
                 const res = await fetch(BIKESENSOR_GAS_URL);
@@ -1207,7 +1241,6 @@
             }
         }
 
-        // ヤフオク（車輌・部品1・部品2）データ一括取得
         async function loadYahooAuctions() {
             try {
                 const res = await fetch(YAHOO_GAS_URL);
